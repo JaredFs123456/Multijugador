@@ -2,18 +2,172 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@android:color/black"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Marcador de jugadores (arriba) -->
+    <LinearLayout
+        android:id="@+id/layoutScore"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/txtJugador1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="J1: 0"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:textSize="18sp" />
+
+        <!-- Ronda actual -->
+        <TextView
+            android:id="@+id/txtRonda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ronda 1/5"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/txtJugador2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="J2: 0"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+
+    <!-- Contenedor gris del tablero -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/areaBlanco"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:background="#333333"
+        app:layout_constraintTop_toBottomOf="@id/layoutScore"
+        app:layout_constraintBottom_toTopOf="@id/areaFlecha"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/powerBar">
+
+        <!-- Frame cuadrado centrado que contiene los 3 círculos -->
+        <FrameLayout
+            android:id="@+id/targetContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="32dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1">
+
+            <!-- Círculo azul grande -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/target_blue" />
+
+            <!-- Círculo rojo MEDIANO -->
+            <View
+                android:id="@+id/targetRed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="40dp"
+                android:background="@drawable/target_red" />
+
+            <!-- Círculo amarillo PEQUEÑO -->
+            <View
+                android:id="@+id/targetYellow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="100dp"
+                android:background="@drawable/target_yellow" />
+
+        </FrameLayout>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+    <View
+        android:id="@+id/viewBall"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:background="@drawable/ball_circle"
+        android:elevation="4dp"
+        app:layout_constraintBottom_toBottomOf="@id/areaFlecha"
+        app:layout_constraintStart_toStartOf="@id/areaFlecha"
+        app:layout_constraintEnd_toEndOf="@id/areaFlecha"
+        android:layout_marginBottom="8dp" />
+
+
+    <!-- Barra de potencia (lado derecho) - solo vista estática por ahora -->
+    <FrameLayout
+        android:id="@+id/powerBar"
+        android:layout_width="32dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Fondo de la barra de potencia -->
+        <View
+            android:id="@+id/powerTrack"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#004D40" />
+
+        <!-- Indicador que sube y baja -->
+        <View
+            android:id="@+id/powerIndicator"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_gravity="bottom"
+            android:background="@android:color/holo_orange_light" />
+    </FrameLayout>
+
+
+    <!-- Zona inferior donde estará la flecha y la bola -->
+    <FrameLayout
+        android:id="@+id/areaFlecha"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/powerBar">
+
+        <!-- Flecha (palito rojo que vamos a rotar) -->
+        <View
+            android:id="@+id/viewArrow"
+            android:layout_width="6dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:background="@android:color/holo_red_light" />
+
+    </FrameLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
