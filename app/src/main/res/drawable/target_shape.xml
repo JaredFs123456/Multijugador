@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Círculo exterior azul con borde negro -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#00B7FF" />   <!-- azul -->
+            <stroke
+                android:width="4dp"
+                android:color="#000000" />      <!-- borde negro -->
+        </shape>
+    </item>
+
+    <!-- Círculo rojo (más pequeño) -->
+    <item
+        android:insetLeft="24dp"
+        android:insetTop="24dp"
+        android:insetRight="24dp"
+        android:insetBottom="24dp">
+        <shape android:shape="oval">
+            <solid android:color="#FF3D00" />   <!-- rojo -->
+        </shape>
+    </item>
+
+    <!-- Círculo amarillo (centro, aún más pequeño) -->
+    <item
+        android:insetLeft="48dp"
+        android:insetTop="48dp"
+        android:insetRight="48dp"
+        android:insetBottom="48dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFD740" />   <!-- amarillo -->
+        </shape>
+    </item>
+
+</layer-list>
